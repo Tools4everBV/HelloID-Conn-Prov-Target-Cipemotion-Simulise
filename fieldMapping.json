@@ -1,0 +1,89 @@
+{
+  "Version": "v1",
+  "MappingFields": [
+    {
+      "Name": "external_id",
+      "Description": "Correlation key. Sent on create only.",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create"
+          ],
+          "MappingMode": "Field",
+          "Value": "\"Person.ExternalId\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
+    },
+    {
+      "Name": "last_name",
+      "Description": "Prefix and family name according to the name convention.",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create",
+            "Update"
+          ],
+          "MappingMode": "Complex",
+          "Value": "\"// Adapted from generateSurnameOption1.js [https://github.com/Tools4everBV/HelloID-Lib-Prov-HelperFunctions/blob/master/Javascript/Target/Surname_Lastname/Scripts/generateSurnameOption1.js]\\n//\\n// Mapping logic to generate the last name, prefix included, according to the following convention.\\n// B    van den Boele\\n// BP   van den Boele - de Vries\\n// P    de Vries\\n// PB   de Vries - van den Boele\\nfunction generateSurname() {\\n    let middleName = Person.Name.FamilyNamePrefix;\\n    let lastName = Person.Name.FamilyName;\\n    let middleNamePartner = Person.Name.FamilyNamePartnerPrefix;\\n    let lastNamePartner = Person.Name.FamilyNamePartner;\\n    let convention = Person.Name.Convention;\\n\\n    let surName = '';\\n    switch (convention) {\\n        case \\\"BP\\\":\\n            if (typeof middleName !== 'undefined' && middleName) { surName = surName + middleName + ' ' }\\n            surName = surName + lastName;\\n\\n            surName = surName + ' - ';\\n            if (typeof middleNamePartner !== 'undefined' && middleNamePartner) { surName = surName + middleNamePartner + ' ' }\\n            surName = surName + lastNamePartner;\\n            break;\\n        case \\\"PB\\\":\\n            if (typeof middleNamePartner !== 'undefined' && middleNamePartner) { surName = surName + middleNamePartner + ' ' }\\n            surName = surName + lastNamePartner;\\n\\n            surName = surName + ' - ';\\n            if (typeof middleName !== 'undefined' && middleName) { surName = surName + middleName + ' ' }\\n            surName = surName + lastName;\\n            break;\\n        case \\\"P\\\":\\n            if (typeof middleNamePartner !== 'undefined' && middleNamePartner) { surName = surName + middleNamePartner + ' ' }\\n            surName = surName + lastNamePartner;\\n            break;\\n        case \\\"B\\\":\\n        default:\\n            if (typeof middleName !== 'undefined' && middleName) { surName = surName + middleName + ' ' }\\n            surName = surName + lastName;\\n            break;\\n    }\\n    // Trim spaces at start and end\\n    surName = surName.trim();\\n\\n    // Shorten string to maxAttributeLength\\n    let maxAttributeLength = 64;\\n    surName = surName.substring(0, maxAttributeLength);\\n\\n    return surName;\\n}\\n\\ngenerateSurname();\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
+    },
+    {
+      "Name": "first_name",
+      "Description": "",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create",
+            "Update"
+          ],
+          "MappingMode": "Field",
+          "Value": "\"Person.Name.NickName\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
+    },
+    {
+      "Name": "email",
+      "Description": "Required by Simulise. Taken from the Microsoft Active Directory target system.",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create",
+            "Update"
+          ],
+          "MappingMode": "Complex",
+          "Value": "\"function getEmail() {\\r\\n    let mail = '';\\r\\n        if (typeof Person.Accounts.MicrosoftActiveDirectory.mail !== 'undefined' && Person.Accounts.MicrosoftActiveDirectory.mail) {\\r\\n            mail = Person.Accounts.MicrosoftActiveDirectory.mail;\\r\\n        } return mail;\\r\\n    }\\r\\ngetEmail()\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
+    },
+    {
+      "Name": "role",
+      "Description": "Required by Simulise. Fill in the student role as returned by GET /roles. Sent on create only.",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create"
+          ],
+          "MappingMode": "Fixed",
+          "Value": "\"\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
+    }
+  ],
+  "UniqueFieldNames": []
+}

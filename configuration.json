@@ -1,0 +1,33 @@
+[
+    {
+        "key": "BaseUrl",
+        "type": "input",
+        "defaultValue": "https://api.simulise.app",
+        "templateOptions": {
+            "label": "BaseUrl",
+            "description": "The URL of the Simulise API, without a path. Production: https://api.simulise.app",
+            "required": true
+        }
+    },
+    {
+        "key": "TenantId",
+        "type": "input",
+        "defaultValue": "",
+        "templateOptions": {
+            "label": "TenantId",
+            "description": "The ID (UUID) of the Simulise tenant",
+            "required": true
+        }
+    },
+    {
+        "key": "Token",
+        "type": "input",
+        "defaultValue": "",
+        "templateOptions": {
+            "type": "password",
+            "label": "Token",
+            "description": "The bearer token for the tenant, issued by Simulise",
+            "required": true
+        }
+    }
+]
